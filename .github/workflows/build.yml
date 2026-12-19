@@ -14,12 +14,14 @@ jobs:
           gradle-version: '8.9'
       - name: Arrange files
         run: |
-          mkdir -p app/src/main/assets app/src/main/java/com/ahmed/attendance app/src/main/res/values
+          mkdir -p app/src/main/assets app/src/main/java/com/ahmed/attendance app/src/main/res/values app/src/main/res/mipmap-xxxhdpi
           mv index.html app/src/main/assets/
           mv MainActivity.java app/src/main/java/com/ahmed/attendance/
           mv AndroidManifest.xml app/src/main/
           mv strings.xml app/src/main/res/values/
           mv app-build.gradle app/build.gradle
+          cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          sed -i 's|android:label=|android:icon="@mipmap/ic_launcher" android:label=|' app/src/main/AndroidManifest.xml
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
